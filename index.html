@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hataw Payroll Solutions</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="48"
+        aria-label="Aquino Business Solutions emblem">
+        <rect width="48" height="48" rx="9" fill="#123e32"/>
+        <path d="M24 5L43 24 24 43 5 24Z
+          M24 12L36 24 24 36 12 24Z
+          M17 17H31V31H17Z
+          M24 17V31 M17 24H31"
+          fill="none" stroke="#d8bd80" stroke-width="1.7"/>
+      </svg>
+
+      <div>
+        <strong>HATAW</strong>
+        <small>PAYROLL SOLUTIONS · AQUINO BUSINESS SOLUTIONS</small>
+      </div>
+    </div>
+
+    <span>Nevada · 2026</span>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <small>PAYROLL COMMAND CENTER</small>
+      <h1>Your business. Your people. Your payroll.</h1>
+      <p>Simple payroll tracking for Nevada small businesses.</p>
+    </section>
+
+    <p class="notice">
+      2026 planning tool only. No payments or filings are transmitted.
+      Data stays in this browser, unencrypted.
+      Use employee aliases, not SSNs or bank details.
+      Back up regularly.
+    </p>
+
+    <nav id="nav">
+      <button data-tab="run">Run payroll</button>
+      <button data-tab="employees">Employees</button>
+      <button data-tab="history">History & reports</button>
+      <button data-tab="tax">Tax center</button>
+    </nav>
+
+    <div id="metrics" class="metrics"></div>
+
+    <!-- RUN PAYROLL -->
+
+    <section id="run" class="panel">
+      <h2>Run payroll</h2>
+
+      <form id="payform">
+
+        <div class="fields">
+          <label>
+            Pay period start
+            <input type="date" name="start" required>
+          </label>
+
+          <label>
+            Pay period end
+            <input type="date" name="end" required>
+          </label>
+
+          <label>
+            Pay date
+            <input type="date" name="date" required
+              min="2026-01-01" max="2026-12-31">
+          </label>
+        </div>
+
+        <p>
+          Enter regular and overtime hours separately,
+          after reviewing each workweek and Nevada daily overtime.
+          Tips must be paid through this paycheck;
+          cash tips already received are not supported.
+        </p>
+
+        <div id="lines"></div>
+
+        <button type="button" id="preview">
+          Calculate payroll
+        </button>
+
+        <div id="result" aria-live="polite"></div>
+
+        <button id="save" disabled>
+          Save payroll run
+        </button>
+
+      </form>
+    </section>
+
+    <!-- EMPLOYEE MANAGEMENT -->
+
+    <section id="employees" class="panel" hidden>
+
+      <h2>Employees</h2>
+
+      <form id="employeeform" class="fields">
+
+        <label>
+          Employee name or alias
+          <input name="name" required maxlength="80">
+        </label>
+
+        <label>
+          Hourly rate ($)
+          <input name="rate" type="number"
+            min="12" step=".01" required>
+        </label>
+
+        <label>
+          2026 prior taxable wages before using Hataw ($)
+          <input name="opening" type="number"
+            min="0" step=".01" value="0" required>
+        </label>
+
+        <button>Add employee</button>
+
+      </form>
+
+      <p>
+        Opening wages must be the same for all tax bases
+        in this simplified model.
+      </p>
+
+      <div id="staff"></div>
+
+    </section>
+
+    <!-- PAYROLL HISTORY -->
+
+    <section id="history" class="panel" hidden>
+
+      <h2>Payroll history</h2>
+
+      <div class="actions">
+
+        <button id="csv">Export CSV</button>
+
+        <button id="backup">Back up data</button>
+
+        <label>
+          Restore backup
+          <input id="restore" type="file" accept=".json">
+        </label>
+
+      </div>
+
+      <div id="records"></div>
+
+    </section>
+
+    <!-- NEVADA TAX CENTER -->
+
+    <section id="tax" class="panel" hidden>
+
+      <h2>Nevada tax center</h2>
+
+      <form id="settings" class="fields">
+
+        <label>
+          Business name
+          <input name="business" required>
+        </label>
+
+        <label>
+          NV unemployment rate (%)
+          <input name="ui" type="number"
+            min="0" max="100" step=".01" required>
+        </label>
+
+        <label>
+          2026 NV UI wage ceiling ($) — verify notice
+          <input name="cap" type="number"
+            min="1" step="1" required>
+        </label>
+
+        <label>
+          CEP rate (%)
+          <input name="cep" type="number"
+            min="0" max="100" step=".01" required>
+        </label>
+
+        <label>
+          Effective FUTA rate (%)
+          <input name="futa" type="number"
+            min="0" max="6" step=".01" required>
+        </label>
+
+        <label>
+          Quarter of opening MBT wages
+          <select name="quarter">
+            <option value="1">Q1</option>
+            <option value="2">Q2</option>
+            <option value="3">Q3</option>
+            <option value="4">Q4</option>
+          </select>
+        </label>
+
+        <label>
+          Prior quarter-to-date MBT wages,
+          net of eligible health benefits ($)
+          <input name="mbt" type="number"
+            min="0" step=".01" required>
+        </label>
+
+        <button>Save settings</button>
+
+      </form>
+
+      <div id="taxsummary"></div>
+
+      <h3>Compliance checklist</h3>
+
+      <p>
+        Verify federal deposits (schedule varies),
+        Form 941, Form 940, W-2/W-3,
+        Nevada UI and quarterly MBT returns.
+        MBT returns may be required even when no tax is due.
+        Workers’ compensation is separate.
+      </p>
+
+      <p>
+        <a href="https://www.irs.gov/publications/p15t"
+          target="_blank" rel="noopener">
+          IRS withholding tables (15-T)
+        </a>
+        ·
+        <a href="https://ui.nv.gov/"
+          target="_blank" rel="noopener">
+          Nevada UI
+        </a>
+        ·
+        <a href="https://tax.nv.gov/tax-types/modified-business-tax/"
+          target="_blank" rel="noopener">
+          Nevada MBT
+        </a>
+        ·
+        <a href="https://labor.nv.gov/"
+          target="_blank" rel="noopener">
+          Nevada labor rules
+        </a>
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Hataw Payroll Solutions · An Aquino Business Solutions project · Copywright 2026
+  </footer>
+
+</body>
+</html>
