@@ -1,0 +1,322 @@
+
+/* AQUINO BUSINESS SOLUTIONS */
+/* HATAW PAYROLL SOLUTIONS */
+
+:root {
+  --green: #146c50;
+  --forest: #123e32;
+  --gold: #d8bd80;
+  --ink: #18382f;
+  --muted: #526b65;
+  --line: #dce7e1;
+  --bg: #f3f7f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 system-ui, sans-serif;
+}
+
+/* HEADER AND BRANDING */
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px max(20px, calc((100% - 1120px) / 2));
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand strong {
+  font-size: 26px;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* MAIN CONTENT */
+
+main {
+  max-width: 1160px;
+  margin: auto;
+  padding: 24px 20px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  background: linear-gradient(
+    115deg,
+    var(--forest),
+    #146c50
+  );
+  color: white;
+  border-radius: 18px;
+  padding: 32px;
+}
+
+.hero small {
+  letter-spacing: 2px;
+  color: #b5dfcd;
+}
+
+h1 {
+  font-size: clamp(25px, 4vw, 38px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+h2,
+h3 {
+  color: var(--forest);
+}
+
+/* IMPORTANT NOTICES */
+
+.notice {
+  background: #fff9e8;
+  border: 1px solid #eadbb1;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* NAVIGATION */
+
+nav,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+/* BUTTONS */
+
+button {
+  font: inherit;
+  font-weight: 650;
+  border: 0;
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  padding: 11px 17px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(.92);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+nav button {
+  background: white;
+  color: var(--forest);
+  border: 1px solid var(--line);
+}
+
+nav button.active {
+  background: var(--forest);
+  color: white;
+}
+
+/* DASHBOARD */
+
+.metrics,
+.fields {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.metric,
+.panel,
+.entry {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.metric small {
+  color: var(--muted);
+}
+
+.metric strong {
+  display: block;
+  font-size: 26px;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  margin-top: 20px;
+  box-shadow: 0 5px 22px #123e3208;
+}
+
+.entry {
+  margin: 15px 0;
+}
+
+/* FORMS */
+
+.fields {
+  align-items: end;
+  margin: 15px 0;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #b9cbc3;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+  background: white;
+  color: var(--forest);
+}
+
+:focus-visible {
+  outline: 3px solid #65bda0;
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--green);
+}
+
+/* PAYROLL TABLES */
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+th {
+  background: #edf4f0;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#result {
+  margin: 18px 0;
+}
+
+.error {
+  color: #a12828;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 500px) {
+
+  header {
+    padding: 12px;
+  }
+
+  header > span {
+    font-size: 11px;
+  }
+
+  .hero,
+  .panel {
+    padding: 18px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metric {
+    padding: 12px;
+  }
+
+  .metric strong {
+    font-size: 19px;
+  }
+
+}
+
+/* PRINTABLE PAYROLL REPORTS */
+
+@media print {
+
+  header,
+  nav,
+  .hero,
+  .notice,
+  .metrics,
+  footer,
+  .actions,
+  button,
+  #settings {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .panel {
+    border: 0;
+    box-shadow: none;
+  }
+
+}
